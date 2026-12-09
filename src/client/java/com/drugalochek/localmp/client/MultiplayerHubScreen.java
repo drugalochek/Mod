@@ -29,6 +29,7 @@ public final class MultiplayerHubScreen extends Screen {
     private final Screen parent;
     private EditBox addressInput;
     private Button connectButton;
+    private Button hostButton;
     private String status = "Выберите способ подключения.";
     private String hostedAddress = "";
 
@@ -51,14 +52,14 @@ public final class MultiplayerHubScreen extends Screen {
 
         Minecraft minecraft = Minecraft.getInstance();
         IntegratedServer server = minecraft.getSingleplayerServer();
-        Button hostButton = Button.builder(
+        this.hostButton = Button.builder(
             Component.literal(server != null && server.isPublished()
                 ? "КОМНАТА УЖЕ ОТКРЫТА"
                 : "СОЗДАТЬ КОМНАТУ"),
             button -> hostWorld()
         ).bounds(left + 18, top + 98, panelWidth - 36, 24).build();
-        hostButton.active = server != null && !server.isPublished();
-        this.addRenderableWidget(hostButton);
+        this.hostButton.active = server != null && !server.isPublished();
+        this.addRenderableWidget(this.hostButton);
 
         this.addressInput = new EditBox(this.font, left + 18, top + 168, panelWidth - 36, 22,
             Component.literal("IP-адрес:порт"));
@@ -110,6 +111,10 @@ public final class MultiplayerHubScreen extends Screen {
 
         if (server.isPublished()) {
             this.status = "Комната уже открыта.";
+            if (this.hostButton != null) {
+                this.hostButton.setMessage(Component.literal("КОМНАТА ОТКРЫТА"));
+                this.hostButton.active = false;
+            }
             return;
         }
 
@@ -120,6 +125,10 @@ public final class MultiplayerHubScreen extends Screen {
                 ? "IP этого устройства:" + port
                 : String.join("   •   ", addresses.stream().map(ip -> ip + ":" + port).toList());
             this.status = "Комната открыта. Передайте другу один из адресов ниже.";
+            if (this.hostButton != null) {
+                this.hostButton.setMessage(Component.literal("КОМНАТА ОТКРЫТА"));
+                this.hostButton.active = false;
+            }
         } else {
             this.status = "Не удалось открыть мир для подключений.";
         }
