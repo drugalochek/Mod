@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "localmp",
+  "version": "${version}",
+  "name": "Local Multiplayer",
+  "description": "A custom multiplayer hub for LAN and direct server connections.",
+  "authors": ["drugalochek"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.drugalochek.localmp.client.LocalMPClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
