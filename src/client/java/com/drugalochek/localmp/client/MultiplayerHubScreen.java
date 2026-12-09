@@ -103,7 +103,7 @@ public final class MultiplayerHubScreen extends Screen {
 
     private void hostWorld() {
         Minecraft minecraft = Minecraft.getInstance();
-        MinecraftServer server = minecraft.getSingleplayerServer();
+        IntegratedServer server = minecraft.getSingleplayerServer();
         if (server == null) {
             this.status = "Сначала откройте одиночный мир, затем зайдите сюда из меню паузы.";
             return;
