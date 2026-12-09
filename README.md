@@ -1,6 +1,6 @@
 # Local Multiplayer
 
-A client-side Fabric mod for Minecraft Java 26.4.
+A client-side Fabric mod for Minecraft Java 26.3.
 
 The mod adds a **Local Multiplayer** button to the title screen. It opens a small hub that leads to Minecraft's built-in multiplayer screen.
 
