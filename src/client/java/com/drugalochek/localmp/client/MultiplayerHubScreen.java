@@ -15,6 +15,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -49,7 +50,7 @@ public final class MultiplayerHubScreen extends Screen {
         ).bounds(left + 18, top + 66, panelWidth - 36, 24).build());
 
         Minecraft minecraft = Minecraft.getInstance();
-        MinecraftServer server = minecraft.getSingleplayerServer();
+        IntegratedServer server = minecraft.getSingleplayerServer();
         Button hostButton = Button.builder(
             Component.literal(server != null && server.isPublished()
                 ? "КОМНАТА УЖЕ ОТКРЫТА"
@@ -76,7 +77,7 @@ public final class MultiplayerHubScreen extends Screen {
         this.addRenderableWidget(Button.builder(
             Component.literal("НАЗАД"),
             button -> minecraft.gui.setScreen(this.parent)
-        ).bounds(left + 18, top + 242, panelWidth - 36, 20).build());
+        ).bounds(left + 18, top + 326, panelWidth - 36, 20).build());
     }
 
     private void updateConnectButton() {
@@ -119,7 +120,6 @@ public final class MultiplayerHubScreen extends Screen {
                 ? "IP этого устройства:" + port
                 : String.join("   •   ", addresses.stream().map(ip -> ip + ":" + port).toList());
             this.status = "Комната открыта. Передайте другу один из адресов ниже.";
-            this.rebuildWidgets();
         } else {
             this.status = "Не удалось открыть мир для подключений.";
         }
@@ -156,7 +156,7 @@ public final class MultiplayerHubScreen extends Screen {
         int panelWidth = Math.min(440, this.width - 32);
         int left = this.width / 2 - panelWidth / 2;
         int top = Math.max(34, this.height / 2 - 112);
-        int bottom = Math.min(this.height - 18, top + 274);
+        int bottom = Math.min(this.height - 18, top + 356);
 
         graphics.fill(left - 1, top - 1, left + panelWidth + 1, bottom + 1, PANEL_EDGE);
         graphics.fill(left, top, left + panelWidth, bottom, PANEL);
@@ -178,7 +178,7 @@ public final class MultiplayerHubScreen extends Screen {
             }
         }
         graphics.text(this.font, Component.literal("Для Radmin укажите IP виртуального адаптера друга."), left + 18,
-            Math.min(bottom - 12, top + 286), MUTED);
+            Math.min(bottom - 12, top + 304), MUTED);
     }
 
     @Override
