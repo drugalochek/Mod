@@ -21,12 +21,12 @@ public final class MultiplayerHubScreen extends Screen {
 
         this.addRenderableWidget(Button.builder(
             Component.literal("LAN / Direct Connect / Servers"),
-            button -> Minecraft.getInstance().setScreen(new JoinMultiplayerScreen(this))
+            button -> Minecraft.getInstance().gui.setScreen(new JoinMultiplayerScreen(this))
         ).bounds(centerX - 115, centerY - 12, 230, 24).build());
 
         this.addRenderableWidget(Button.builder(
             Component.literal("Back"),
-            button -> Minecraft.getInstance().setScreen(this.parent)
+            button -> Minecraft.getInstance().gui.setScreen(this.parent)
         ).bounds(centerX - 115, centerY + 22, 230, 20).build());
     }
 }
