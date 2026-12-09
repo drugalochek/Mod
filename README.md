@@ -2,9 +2,14 @@
 
 A client-side Fabric mod for Minecraft Java 26.3.
 
-The mod adds a **Local Multiplayer** button to the title screen. It opens a small hub that leads to Minecraft's built-in multiplayer screen.
+## Connection modes
 
-LAN discovery and direct server connections are handled by Minecraft itself. This project currently does not add custom LAN discovery, internet relay, or automatic NAT traversal.
+- **Wi-Fi / LAN:** Open your singleplayer world, press Esc, open Local Multiplayer, then choose **Create room**. Friends on the same local network can find the world through **Find games in Wi-Fi**.
+- **Direct IP:** Enter an address in `IP:port` format. This also works over a virtual LAN adapter, such as a Radmin VPN adapter, when both players are connected to the same virtual network.
+
+The host screen lists the IPv4 addresses detected on the computer and the published port. Share the address that belongs to the network your friend is using.
+
+Direct IP does not create a virtual network or bypass router/firewall restrictions. For players outside the same LAN or virtual network, the host must make the game server reachable from the internet.
 
 ## Build
 
