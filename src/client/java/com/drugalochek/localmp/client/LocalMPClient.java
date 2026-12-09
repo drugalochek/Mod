@@ -14,7 +14,7 @@ public final class LocalMPClient implements ClientModInitializer {
             if (screen instanceof TitleScreen) {
                 Button localMpButton = Button.builder(
                     Component.literal("Local Multiplayer"),
-                    button -> client.setScreen(new MultiplayerHubScreen(screen))
+                    button -> client.gui.setScreen(new MultiplayerHubScreen(screen))
                 ).bounds(scaledWidth / 2 - 100, scaledHeight - 52, 200, 20).build();
 
                 Screens.getWidgets(screen).add(localMpButton);
